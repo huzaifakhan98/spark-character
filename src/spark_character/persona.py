@@ -149,7 +149,7 @@ def resolve_latest_persona_version() -> str:
     versions: list[int] = []
     for path in ARTIFACTS_DIR.glob("persona.v*.md"):
         try:
-            n = int(path.stem.split(".v", 1)[-1])
+            n = int(path.stem.split(".v", 1)[-1]) if ".v" in path.stem else 0
             versions.append(n)
         except ValueError:
             continue
