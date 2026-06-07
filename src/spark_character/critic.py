@@ -42,6 +42,8 @@ def load_critic(version: str = DEFAULT_CRITIC_VERSION) -> CriticSpec:
     path = ARTIFACTS_DIR / f"critic.{version}.md"
     if not path.exists():
         raise FileNotFoundError(f"Critic artifact not found: {path}")
+    if not path.exists():
+        return None
     return CriticSpec(version=version, text=path.read_text(encoding="utf-8"))
 
 
