@@ -123,6 +123,8 @@ class AuditMiner:
     ) -> AuditFindings:
         if not self.log_path.exists():
             return AuditFindings()
+        if not self.log_path.exists():
+            return []
         lines = self.log_path.read_text(encoding="utf-8", errors="replace").splitlines()
         # Most recent first
         rows: list[dict[str, Any]] = []
