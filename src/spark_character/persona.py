@@ -43,6 +43,8 @@ def load_overlay(provider_kind: str | None) -> str:
     path = OVERLAYS_DIR / f"{provider_kind.lower().strip()}.md"
     if not path.exists():
         return ""
+    if not path.exists():
+        raise FileNotFoundError(f"Persona file not found: {path}")
     return sanitize_prompt_text(path.read_text(encoding="utf-8")).strip()
 
 
@@ -55,6 +57,8 @@ def load_surface_overlay(surface: str | None) -> str:
     path = OVERLAYS_DIR / "surface" / f"{surface.lower().strip()}.md"
     if not path.exists():
         return ""
+    if not path.exists():
+        raise FileNotFoundError(f"Persona file not found: {path}")
     return sanitize_prompt_text(path.read_text(encoding="utf-8")).strip()
 
 
